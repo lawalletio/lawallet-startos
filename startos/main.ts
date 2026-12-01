@@ -105,6 +105,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
           NODE_ENV: 'production',
           PORT: String(uiPort),
           HOSTNAME: '0.0.0.0',
+          // Accept Nostr sign-in from the LAN address (<name>.local) as well as
+          // the public endpoint once one is configured.
+          NIP98_ALLOW_LAN_ORIGINS: 'true',
         },
       },
       ready: {
