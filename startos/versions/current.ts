@@ -5,114 +5,109 @@ const CHANGELOG = 'https://github.com/lawalletio/lawallet-nwc/releases'
 export const current = VersionInfo.of({
   version: '2.10.1:0',
   releaseNotes: {
-    en_US: `Updates LaWallet NWC from 2.9.0 to 2.10.1. (2.10.1 only fixes the Umbrel package; on StartOS it is the same as 2.10.0.)
+    en_US: `Updates LaWallet NWC from 2.10.1 to 2.11.0.
 
 Heads up:
-- Card scans now always advertise up to 10,000,000 sats; an empty wallet refuses the payment at checkout instead.
-- A card tap can answer OK before the payment settles when the balance clearly covers it. Owners can hide their balance from the terminal in card settings.
-- Connected MCP apps now keep their sign-in for 24 hours between refreshes.
+- Nostr sign-in now also works from the LAN address (<name>.local) after a public endpoint is configured.
+- Remote wallets can be marked "backend" custody: their connection string never leaves the server.
 
 **New**
 
-- Sign in with just an email address, with SMTP, AWS SES or Resend configured in Settings
-- Sell sats for Argentine pesos to a CBU, CVU or alias through Bull Bitcoin or Wapu, with PDF receipts
-- Limit each connected MCP app to chosen wallets
-- The wallet opens instantly from its last session and shows an "Offline mode" badge without a connection
-- Admin Tools page with a Lightning invoice lookup, and preference polls for users
+- Publish a silent payment address and a BOLT12 offer per lightning address over BIP-353 DNS (₿user@domain), with Cloudflare or Vercel DNS
+- Redesigned Integrations page with search, status badges and a setup dialog
+- Tabbed address page (Setup, Recent invoices, Danger) and a BIP-353 badge in the address list
+- Connected MCP apps show the LaWallet icon
 
 **Fixes**
 
-- A wallet that may hold funds is never archived automatically
-- MCP clients such as Claude Code no longer lose their session on token refresh
-- Fewer database round-trips on payments and balances, and lighter page loads
+- Lightning address invoices are checked against the wallet's bolt11 and preimage before they count as paid
+- Account linking and QR device tokens are stricter about what they accept
+- The NWC listener backs off a rate-limited relay instead of stalling every wallet on it
+- Wapu quotes show the exact sats to pay, and a slow Bull Bitcoin asks you to retry instead of failing
 
 Full release notes: ${CHANGELOG}`,
-    es_ES: `Actualiza LaWallet NWC de 2.9.0 a 2.10.1. (2.10.1 solo corrige el paquete de Umbrel; en StartOS es igual a 2.10.0.)
+    es_ES: `Actualiza LaWallet NWC de 2.10.1 a 2.11.0.
 
 Atención:
-- El escaneo de tarjetas ahora siempre anuncia hasta 10.000.000 sats; un monedero vacío rechaza el pago al cobrar.
-- Un toque de tarjeta puede responder OK antes de que se liquide el pago cuando el saldo lo cubre de sobra. Los dueños pueden ocultar su saldo a la terminal en la configuración de tarjetas.
-- Las aplicaciones MCP conectadas ahora mantienen la sesión 24 horas entre renovaciones.
+- El inicio de sesión con Nostr ahora también funciona desde la dirección local (<nombre>.local) después de configurar un endpoint público.
+- Los monederos remotos pueden marcarse con custodia "backend": su cadena de conexión nunca sale del servidor.
 
 **Novedades**
 
-- Inicio de sesión con solo una dirección de email, con SMTP, AWS SES o Resend configurados en Ajustes
-- Vende sats por pesos argentinos a un CBU, CVU o alias con Bull Bitcoin o Wapu, con comprobantes en PDF
-- Limita cada aplicación MCP conectada a los monederos que elijas
-- El monedero abre al instante con los datos de la última sesión y muestra "Modo sin conexión" cuando no hay red
-- Página de Herramientas con búsqueda de facturas Lightning, y encuestas de preferencias para los usuarios
+- Publica una dirección de silent payments y una oferta BOLT12 por cada dirección lightning vía DNS BIP-353 (₿usuario@dominio), con DNS de Cloudflare o Vercel
+- Página de Integraciones rediseñada, con búsqueda, estados y un diálogo de configuración
+- Página de dirección con pestañas (Configuración, Facturas recientes, Peligro) e insignia BIP-353 en la lista de direcciones
+- Las aplicaciones MCP conectadas muestran el ícono de LaWallet
 
 **Correcciones**
 
-- Un monedero que puede tener fondos nunca se archiva automáticamente
-- Clientes MCP como Claude Code ya no pierden la sesión al renovar el token
-- Menos consultas a la base de datos en pagos y saldos, y páginas más livianas
+- Las facturas de direcciones lightning se verifican contra el bolt11 y la preimagen del monedero antes de contarse como pagadas
+- La vinculación de cuentas y los tokens de dispositivo por QR son más estrictos con lo que aceptan
+- El listener NWC espera ante un relay que limita la tasa en vez de bloquear todos los monederos que lo usan
+- Las cotizaciones de Wapu muestran los sats exactos a pagar, y si Bull Bitcoin tarda se pide reintentar en vez de fallar
 
 Notas de la versión completas: ${CHANGELOG}`,
-    de_DE: `Aktualisiert LaWallet NWC von 2.9.0 auf 2.10.1. (2.10.1 behebt nur das Umbrel-Paket; unter StartOS ist es identisch mit 2.10.0.)
+    de_DE: `Aktualisiert LaWallet NWC von 2.10.1 auf 2.11.0.
 
 Achtung:
-- Karten-Scans bieten jetzt immer bis zu 10.000.000 Sats an; eine leere Wallet lehnt die Zahlung erst an der Kasse ab.
-- Ein Karten-Tap kann OK melden, bevor die Zahlung abgeschlossen ist, wenn das Guthaben sie klar deckt. Besitzer können ihr Guthaben in den Karteneinstellungen vor dem Terminal verbergen.
-- Verbundene MCP-Apps bleiben jetzt 24 Stunden zwischen Erneuerungen angemeldet.
+- Die Nostr-Anmeldung funktioniert jetzt auch über die LAN-Adresse (<name>.local), nachdem ein öffentlicher Endpunkt konfiguriert wurde.
+- Remote-Wallets können als „backend"-Verwahrung markiert werden: Ihr Verbindungsstring verlässt den Server nie.
 
 **Neu**
 
-- Anmeldung nur mit einer E-Mail-Adresse, mit SMTP, AWS SES oder Resend in den Einstellungen
-- Sats gegen argentinische Pesos an ein CBU, CVU oder Alias verkaufen, über Bull Bitcoin oder Wapu, mit PDF-Belegen
-- Jede verbundene MCP-App auf ausgewählte Wallets beschränken
-- Die Wallet öffnet sofort mit den Daten der letzten Sitzung und zeigt ohne Verbindung „Offline-Modus"
-- Admin-Seite „Tools" mit Lightning-Rechnungssuche und Umfragen für Nutzer
+- Pro Lightning-Adresse eine Silent-Payment-Adresse und ein BOLT12-Angebot über BIP-353-DNS veröffentlichen (₿nutzer@domain), mit Cloudflare- oder Vercel-DNS
+- Überarbeitete Integrationen-Seite mit Suche, Statusanzeigen und Einrichtungsdialog
+- Adressseite mit Tabs (Einrichtung, Letzte Rechnungen, Gefahrenzone) und BIP-353-Abzeichen in der Adressliste
+- Verbundene MCP-Apps zeigen das LaWallet-Symbol
 
 **Fehlerbehebungen**
 
-- Eine Wallet, die Guthaben haben könnte, wird nie automatisch archiviert
-- MCP-Clients wie Claude Code verlieren beim Token-Refresh nicht mehr ihre Sitzung
-- Weniger Datenbankabfragen bei Zahlungen und Kontoständen, leichtere Seiten
+- Rechnungen von Lightning-Adressen werden vor der Verbuchung gegen bolt11 und Preimage der Wallet geprüft
+- Kontoverknüpfung und QR-Geräte-Tokens prüfen strenger, was sie akzeptieren
+- Der NWC-Listener pausiert bei einem drosselnden Relay, statt alle Wallets darauf zu blockieren
+- Wapu-Angebote zeigen die genauen zu zahlenden Sats, und ein langsames Bull Bitcoin bittet um einen neuen Versuch statt zu scheitern
 
 Vollständige Versionshinweise: ${CHANGELOG}`,
-    pl_PL: `Aktualizuje LaWallet NWC z 2.9.0 do 2.10.1. (2.10.1 naprawia tylko pakiet Umbrel; na StartOS jest taka sama jak 2.10.0.)
+    pl_PL: `Aktualizuje LaWallet NWC z 2.10.1 do 2.11.0.
 
 Uwaga:
-- Skanowanie karty zawsze oferuje teraz do 10 000 000 satów; pusty portfel odrzuca płatność dopiero przy kasie.
-- Dotknięcie karty może zwrócić OK przed rozliczeniem płatności, gdy saldo wyraźnie ją pokrywa. Właściciele mogą ukryć saldo przed terminalem w ustawieniach karty.
-- Połączone aplikacje MCP pozostają teraz zalogowane 24 godziny między odświeżeniami.
+- Logowanie przez Nostr działa teraz także z adresu w sieci lokalnej (<nazwa>.local) po skonfigurowaniu publicznego endpointu.
+- Portfele zdalne można oznaczyć przechowywaniem „backend": ich ciąg połączenia nigdy nie opuszcza serwera.
 
 **Nowości**
 
-- Logowanie samym adresem e-mail, z SMTP, AWS SES lub Resend skonfigurowanym w Ustawieniach
-- Sprzedaż satów za argentyńskie pesos na CBU, CVU lub alias przez Bull Bitcoin lub Wapu, z potwierdzeniami PDF
-- Ograniczenie każdej połączonej aplikacji MCP do wybranych portfeli
-- Portfel otwiera się od razu z danymi z ostatniej sesji i pokazuje „Tryb offline" bez połączenia
-- Strona Narzędzia z wyszukiwaniem faktur Lightning oraz ankiety dla użytkowników
+- Publikowanie adresu silent payments i oferty BOLT12 dla każdego adresu lightning przez DNS BIP-353 (₿użytkownik@domena), z DNS Cloudflare lub Vercel
+- Przeprojektowana strona Integracji z wyszukiwaniem, statusami i oknem konfiguracji
+- Strona adresu z kartami (Konfiguracja, Ostatnie faktury, Strefa zagrożenia) i odznaka BIP-353 na liście adresów
+- Połączone aplikacje MCP pokazują ikonę LaWallet
 
 **Poprawki**
 
-- Portfel, który może zawierać środki, nigdy nie jest archiwizowany automatycznie
-- Klienci MCP, tacy jak Claude Code, nie tracą już sesji przy odświeżaniu tokenu
-- Mniej zapytań do bazy danych przy płatnościach i saldach, lżejsze strony
+- Faktury adresów lightning są sprawdzane względem bolt11 i preimage portfela, zanim zostaną uznane za opłacone
+- Łączenie kont i tokeny urządzeń z kodu QR ściślej sprawdzają, co akceptują
+- Listener NWC wstrzymuje się przy relayu ograniczającym ruch, zamiast blokować wszystkie portfele na nim
+- Wyceny Wapu pokazują dokładną liczbę satów do zapłaty, a wolny Bull Bitcoin prosi o ponowienie zamiast zwracać błąd
 
 Pełne informacje o wydaniach: ${CHANGELOG}`,
-    fr_FR: `Met à jour LaWallet NWC de 2.9.0 vers 2.10.1. (2.10.1 corrige uniquement le paquet Umbrel ; sur StartOS, elle est identique à 2.10.0.)
+    fr_FR: `Met à jour LaWallet NWC de 2.10.1 vers 2.11.0.
 
 Attention :
-- Le scan d'une carte annonce désormais toujours jusqu'à 10 000 000 sats ; un portefeuille vide refuse le paiement à l'encaissement.
-- Un passage de carte peut répondre OK avant le règlement du paiement quand le solde le couvre largement. Les propriétaires peuvent masquer leur solde au terminal dans les réglages des cartes.
-- Les applications MCP connectées restent désormais connectées 24 heures entre deux renouvellements.
+- La connexion Nostr fonctionne désormais aussi depuis l'adresse locale (<nom>.local) après la configuration d'un endpoint public.
+- Les portefeuilles distants peuvent être marqués en garde « backend » : leur chaîne de connexion ne quitte jamais le serveur.
 
 **Nouveautés**
 
-- Connexion avec une simple adresse e-mail, via SMTP, AWS SES ou Resend configurés dans les Réglages
-- Vendre des sats contre des pesos argentins vers un CBU, CVU ou alias via Bull Bitcoin ou Wapu, avec reçus PDF
-- Limiter chaque application MCP connectée aux portefeuilles choisis
-- Le portefeuille s'ouvre instantanément avec la dernière session et affiche « Mode hors ligne » sans connexion
-- Page Outils avec recherche de factures Lightning, et sondages pour les utilisateurs
+- Publier une adresse silent payments et une offre BOLT12 par adresse lightning via DNS BIP-353 (₿utilisateur@domaine), avec le DNS Cloudflare ou Vercel
+- Page Intégrations repensée, avec recherche, badges d'état et fenêtre de configuration
+- Page d'adresse à onglets (Configuration, Factures récentes, Zone de danger) et badge BIP-353 dans la liste des adresses
+- Les applications MCP connectées affichent l'icône LaWallet
 
 **Corrections**
 
-- Un portefeuille susceptible de contenir des fonds n'est jamais archivé automatiquement
-- Les clients MCP comme Claude Code ne perdent plus leur session au renouvellement du jeton
-- Moins d'allers-retours avec la base de données pour les paiements et les soldes, pages plus légères
+- Les factures des adresses lightning sont vérifiées contre le bolt11 et la préimage du portefeuille avant d'être comptées comme payées
+- La liaison de comptes et les jetons d'appareil par QR sont plus stricts sur ce qu'ils acceptent
+- Le listener NWC se met en pause face à un relay qui limite le débit au lieu de bloquer tous les portefeuilles qui l'utilisent
+- Les devis Wapu affichent le nombre exact de sats à payer, et un Bull Bitcoin lent demande de réessayer au lieu d'échouer
 
 Notes de version complètes : ${CHANGELOG}`,
   },
