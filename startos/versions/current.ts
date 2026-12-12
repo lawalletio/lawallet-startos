@@ -48,7 +48,7 @@ Notas de la versión completas: ${CHANGELOG}`,
     de_DE: `Aktualisiert LaWallet NWC von 2.11.0 auf 2.12.0.
 
 Achtung:
-- Rate-Limits nutzen jetzt die Client-Adresse, die der vorgeschaltete Proxy protokolliert. Hinter zwei Proxys TRUSTED_PROXY_HOPS=2 setzen.
+- Rate-Limits nutzen jetzt die Client-Adresse, die der vorgeschaltete Proxy protokolliert.
 - Die App sendet Sicherheits-Header und eine Content-Security-Policy und kann nicht mehr im Frame einer anderen Seite angezeigt werden.
 
 **Neu**
