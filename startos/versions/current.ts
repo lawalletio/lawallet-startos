@@ -5,109 +5,104 @@ const CHANGELOG = 'https://github.com/lawalletio/lawallet-nwc/releases'
 export const current = VersionInfo.of({
   version: '2.11.0:0',
   releaseNotes: {
-    en_US: `Updates LaWallet NWC from 2.10.1 to 2.11.0.
+    en_US: `Updates LaWallet NWC from 2.11.0 to 2.12.0.
 
 Heads up:
-- Nostr sign-in now also works from the LAN address (<name>.local) after a public endpoint is configured.
-- Remote wallets can be marked "backend" custody: their connection string never leaves the server.
+- Rate limits now use the client address recorded by the proxy in front of the app.
+- The app sends security headers and a Content-Security-Policy, and can no longer be shown inside another site's frame.
 
 **New**
 
-- Publish a silent payment address and a BOLT12 offer per lightning address over BIP-353 DNS (₿user@domain), with Cloudflare or Vercel DNS
-- Redesigned Integrations page with search, status badges and a setup dialog
-- Tabbed address page (Setup, Recent invoices, Danger) and a BIP-353 badge in the address list
-- Connected MCP apps show the LaWallet icon
+- Cash out on-chain bitcoin to pesos through Bull Bitcoin, with optional payjoin
+- Cash out USDT to pesos through Wapu on Polygon, Arbitrum or Ethereum, with a live deposit tracker
+- Receive USDT on Polygon at a lightning address
+- Publish your address as a Nostr identity claim (NIP-39) so relays can list a community's members
 
 **Fixes**
 
-- Lightning address invoices are checked against the wallet's bolt11 and preimage before they count as paid
-- Account linking and QR device tokens are stricter about what they accept
-- The NWC listener backs off a rate-limited relay instead of stalling every wallet on it
-- Wapu quotes show the exact sats to pay, and a slow Bull Bitcoin asks you to retry instead of failing
+- Lightning address checks refuse private and plain-HTTP hosts
+- Vaults reject truncated encryption tags
+- Wallet and admin pages make fewer database round-trips
 
 Full release notes: ${CHANGELOG}`,
-    es_ES: `Actualiza LaWallet NWC de 2.10.1 a 2.11.0.
+    es_ES: `Actualiza LaWallet NWC de 2.11.0 a 2.12.0.
 
 Atención:
-- El inicio de sesión con Nostr ahora también funciona desde la dirección local (<nombre>.local) después de configurar un endpoint público.
-- Los monederos remotos pueden marcarse con custodia "backend": su cadena de conexión nunca sale del servidor.
+- Los límites de tasa ahora usan la dirección del cliente registrada por el proxy delante de la app.
+- La app envía cabeceras de seguridad y una Content-Security-Policy, y ya no puede mostrarse dentro del marco de otro sitio.
 
 **Novedades**
 
-- Publica una dirección de silent payments y una oferta BOLT12 por cada dirección lightning vía DNS BIP-353 (₿usuario@dominio), con DNS de Cloudflare o Vercel
-- Página de Integraciones rediseñada, con búsqueda, estados y un diálogo de configuración
-- Página de dirección con pestañas (Configuración, Facturas recientes, Peligro) e insignia BIP-353 en la lista de direcciones
-- Las aplicaciones MCP conectadas muestran el ícono de LaWallet
+- Retira bitcoin on-chain a pesos con Bull Bitcoin, con payjoin opcional
+- Retira USDT a pesos con Wapu en Polygon, Arbitrum o Ethereum, con seguimiento del depósito en vivo
+- Recibe USDT en Polygon en una dirección lightning
+- Publica tu dirección como reclamo de identidad Nostr (NIP-39) para que los relays puedan listar a los miembros de una comunidad
 
 **Correcciones**
 
-- Las facturas de direcciones lightning se verifican contra el bolt11 y la preimagen del monedero antes de contarse como pagadas
-- La vinculación de cuentas y los tokens de dispositivo por QR son más estrictos con lo que aceptan
-- El listener NWC espera ante un relay que limita la tasa en vez de bloquear todos los monederos que lo usan
-- Las cotizaciones de Wapu muestran los sats exactos a pagar, y si Bull Bitcoin tarda se pide reintentar en vez de fallar
+- Las verificaciones de direcciones lightning rechazan hosts privados y HTTP sin cifrar
+- Las bóvedas rechazan etiquetas de cifrado truncadas
+- Las páginas del monedero y de administración hacen menos consultas sucesivas a la base de datos
 
 Notas de la versión completas: ${CHANGELOG}`,
-    de_DE: `Aktualisiert LaWallet NWC von 2.10.1 auf 2.11.0.
+    de_DE: `Aktualisiert LaWallet NWC von 2.11.0 auf 2.12.0.
 
 Achtung:
-- Die Nostr-Anmeldung funktioniert jetzt auch über die LAN-Adresse (<name>.local), nachdem ein öffentlicher Endpunkt konfiguriert wurde.
-- Remote-Wallets können als „backend"-Verwahrung markiert werden: Ihr Verbindungsstring verlässt den Server nie.
+- Rate-Limits nutzen jetzt die Client-Adresse, die der vorgeschaltete Proxy protokolliert.
+- Die App sendet Sicherheits-Header und eine Content-Security-Policy und kann nicht mehr im Frame einer anderen Seite angezeigt werden.
 
 **Neu**
 
-- Pro Lightning-Adresse eine Silent-Payment-Adresse und ein BOLT12-Angebot über BIP-353-DNS veröffentlichen (₿nutzer@domain), mit Cloudflare- oder Vercel-DNS
-- Überarbeitete Integrationen-Seite mit Suche, Statusanzeigen und Einrichtungsdialog
-- Adressseite mit Tabs (Einrichtung, Letzte Rechnungen, Gefahrenzone) und BIP-353-Abzeichen in der Adressliste
-- Verbundene MCP-Apps zeigen das LaWallet-Symbol
+- On-Chain-Bitcoin über Bull Bitcoin in Pesos auszahlen, optional mit Payjoin
+- USDT über Wapu auf Polygon, Arbitrum oder Ethereum in Pesos auszahlen, mit Live-Verfolgung der Einzahlung
+- USDT auf Polygon an einer Lightning-Adresse empfangen
+- Die eigene Adresse als Nostr-Identitätsnachweis (NIP-39) veröffentlichen, damit Relays die Mitglieder einer Community auflisten können
 
 **Fehlerbehebungen**
 
-- Rechnungen von Lightning-Adressen werden vor der Verbuchung gegen bolt11 und Preimage der Wallet geprüft
-- Kontoverknüpfung und QR-Geräte-Tokens prüfen strenger, was sie akzeptieren
-- Der NWC-Listener pausiert bei einem drosselnden Relay, statt alle Wallets darauf zu blockieren
-- Wapu-Angebote zeigen die genauen zu zahlenden Sats, und ein langsames Bull Bitcoin bittet um einen neuen Versuch statt zu scheitern
+- Prüfungen von Lightning-Adressen lehnen private Hosts und unverschlüsseltes HTTP ab
+- Tresore lehnen gekürzte Verschlüsselungs-Tags ab
+- Wallet- und Admin-Seiten brauchen weniger aufeinanderfolgende Datenbankabfragen
 
 Vollständige Versionshinweise: ${CHANGELOG}`,
-    pl_PL: `Aktualizuje LaWallet NWC z 2.10.1 do 2.11.0.
+    pl_PL: `Aktualizuje LaWallet NWC z 2.11.0 do 2.12.0.
 
 Uwaga:
-- Logowanie przez Nostr działa teraz także z adresu w sieci lokalnej (<nazwa>.local) po skonfigurowaniu publicznego endpointu.
-- Portfele zdalne można oznaczyć przechowywaniem „backend": ich ciąg połączenia nigdy nie opuszcza serwera.
+- Limity zapytań używają teraz adresu klienta zapisanego przez proxy przed aplikacją.
+- Aplikacja wysyła nagłówki bezpieczeństwa i Content-Security-Policy i nie może już być wyświetlana w ramce innej strony.
 
 **Nowości**
 
-- Publikowanie adresu silent payments i oferty BOLT12 dla każdego adresu lightning przez DNS BIP-353 (₿użytkownik@domena), z DNS Cloudflare lub Vercel
-- Przeprojektowana strona Integracji z wyszukiwaniem, statusami i oknem konfiguracji
-- Strona adresu z kartami (Konfiguracja, Ostatnie faktury, Strefa zagrożenia) i odznaka BIP-353 na liście adresów
-- Połączone aplikacje MCP pokazują ikonę LaWallet
+- Wypłata bitcoina on-chain na pesos przez Bull Bitcoin, z opcjonalnym payjoin
+- Wypłata USDT na pesos przez Wapu w sieci Polygon, Arbitrum lub Ethereum, ze śledzeniem wpłaty na żywo
+- Odbieranie USDT w sieci Polygon na adres lightning
+- Publikowanie adresu jako potwierdzenia tożsamości Nostr (NIP-39), aby relaye mogły wyświetlić członków społeczności
 
 **Poprawki**
 
-- Faktury adresów lightning są sprawdzane względem bolt11 i preimage portfela, zanim zostaną uznane za opłacone
-- Łączenie kont i tokeny urządzeń z kodu QR ściślej sprawdzają, co akceptują
-- Listener NWC wstrzymuje się przy relayu ograniczającym ruch, zamiast blokować wszystkie portfele na nim
-- Wyceny Wapu pokazują dokładną liczbę satów do zapłaty, a wolny Bull Bitcoin prosi o ponowienie zamiast zwracać błąd
+- Sprawdzanie adresów lightning odrzuca hosty prywatne i nieszyfrowany HTTP
+- Sejfy odrzucają skrócone znaczniki szyfrowania
+- Strony portfela i administracji wykonują mniej kolejnych zapytań do bazy danych
 
 Pełne informacje o wydaniach: ${CHANGELOG}`,
-    fr_FR: `Met à jour LaWallet NWC de 2.10.1 vers 2.11.0.
+    fr_FR: `Met à jour LaWallet NWC de 2.11.0 vers 2.12.0.
 
 Attention :
-- La connexion Nostr fonctionne désormais aussi depuis l'adresse locale (<nom>.local) après la configuration d'un endpoint public.
-- Les portefeuilles distants peuvent être marqués en garde « backend » : leur chaîne de connexion ne quitte jamais le serveur.
+- Les limites de débit utilisent désormais l'adresse client enregistrée par le proxy placé devant l'application.
+- L'application envoie des en-têtes de sécurité et une Content-Security-Policy, et ne peut plus être affichée dans le cadre d'un autre site.
 
 **Nouveautés**
 
-- Publier une adresse silent payments et une offre BOLT12 par adresse lightning via DNS BIP-353 (₿utilisateur@domaine), avec le DNS Cloudflare ou Vercel
-- Page Intégrations repensée, avec recherche, badges d'état et fenêtre de configuration
-- Page d'adresse à onglets (Configuration, Factures récentes, Zone de danger) et badge BIP-353 dans la liste des adresses
-- Les applications MCP connectées affichent l'icône LaWallet
+- Retirer du bitcoin on-chain en pesos via Bull Bitcoin, avec payjoin en option
+- Retirer de l'USDT en pesos via Wapu sur Polygon, Arbitrum ou Ethereum, avec suivi du dépôt en direct
+- Recevoir de l'USDT sur Polygon à une adresse lightning
+- Publier son adresse comme preuve d'identité Nostr (NIP-39) pour que les relays puissent lister les membres d'une communauté
 
 **Corrections**
 
-- Les factures des adresses lightning sont vérifiées contre le bolt11 et la préimage du portefeuille avant d'être comptées comme payées
-- La liaison de comptes et les jetons d'appareil par QR sont plus stricts sur ce qu'ils acceptent
-- Le listener NWC se met en pause face à un relay qui limite le débit au lieu de bloquer tous les portefeuilles qui l'utilisent
-- Les devis Wapu affichent le nombre exact de sats à payer, et un Bull Bitcoin lent demande de réessayer au lieu d'échouer
+- Les vérifications d'adresses lightning refusent les hôtes privés et le HTTP non chiffré
+- Les coffres refusent les balises de chiffrement tronquées
+- Les pages du portefeuille et d'administration font moins d'allers-retours avec la base de données
 
 Notes de version complètes : ${CHANGELOG}`,
   },
