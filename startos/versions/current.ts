@@ -5,104 +5,109 @@ const CHANGELOG = 'https://github.com/lawalletio/lawallet-nwc/releases'
 export const current = VersionInfo.of({
   version: '2.12.0:0',
   releaseNotes: {
-    en_US: `Updates LaWallet NWC from 2.11.0 to 2.12.0.
+    en_US: `Updates LaWallet NWC from 2.12.0 to 2.13.0. It contains security fixes, so we recommend updating soon.
 
 Heads up:
-- Rate limits now use the client address recorded by the proxy in front of the app.
-- The app sends security headers and a Content-Security-Policy, and can no longer be shown inside another site's frame.
+- Pair your card apps again after updating (Account → Device Tokens): tokens issued by earlier versions stop working, and new ones last 30 days at most.
+- Nostr sign-in keeps working on your local network. To sign in from anywhere else, or to send sign-in links by email, save a domain and the public endpoint in Settings.
+- Wallets that connect through a relay on a private network (localhost, LAN, Tailscale) are refused. This package has no setting to allow them yet.
 
 **New**
 
-- Cash out on-chain bitcoin to pesos through Bull Bitcoin, with optional payjoin
-- Cash out USDT to pesos through Wapu on Polygon, Arbitrum or Ethereum, with a live deposit tracker
-- Receive USDT on Polygon at a lightning address
-- Publish your address as a Nostr identity claim (NIP-39) so relays can list a community's members
+- Withdraw links: send sats as a link or QR that can be claimed once
+- New design for the wallet, the admin dashboard and the public pages
+- Device tokens can be revoked
 
 **Fixes**
 
-- Lightning address checks refuse private and plain-HTTP hosts
-- Vaults reject truncated encryption tags
-- Wallet and admin pages make fewer database round-trips
+- A payment is sent again only when the wallet confirms that the first attempt was not paid
+- Backups restore everything they carry, and a restore that would lose data is refused
+- The listener recovers missed payment events
+- The admin lists of users, addresses and cards load faster
 
 Full release notes: ${CHANGELOG}`,
-    es_ES: `Actualiza LaWallet NWC de 2.11.0 a 2.12.0.
+    es_ES: `Actualiza LaWallet NWC de 2.12.0 a 2.13.0. Contiene correcciones de seguridad, por lo que recomendamos actualizar pronto.
 
 Atención:
-- Los límites de tasa ahora usan la dirección del cliente registrada por el proxy delante de la app.
-- La app envía cabeceras de seguridad y una Content-Security-Policy, y ya no puede mostrarse dentro del marco de otro sitio.
+- Vuelve a vincular tus apps de tarjetas después de actualizar (Account → Device Tokens): los tokens emitidos por versiones anteriores dejan de funcionar y los nuevos duran 30 días como máximo.
+- El inicio de sesión con Nostr sigue funcionando en tu red local. Para iniciar sesión desde otro lugar, o para enviar enlaces de acceso por correo, guarda un dominio y el endpoint público en Settings.
+- Se rechazan los monederos que se conectan a través de un relay en una red privada (localhost, LAN, Tailscale). Este paquete todavía no tiene una opción para permitirlos.
 
 **Novedades**
 
-- Retira bitcoin on-chain a pesos con Bull Bitcoin, con payjoin opcional
-- Retira USDT a pesos con Wapu en Polygon, Arbitrum o Ethereum, con seguimiento del depósito en vivo
-- Recibe USDT en Polygon en una dirección lightning
-- Publica tu dirección como reclamo de identidad Nostr (NIP-39) para que los relays puedan listar a los miembros de una comunidad
+- Enlaces de retiro: envía sats como un enlace o QR que se puede cobrar una sola vez
+- Nuevo diseño del monedero, el panel de administración y las páginas públicas
+- Los tokens de dispositivo se pueden revocar
 
 **Correcciones**
 
-- Las verificaciones de direcciones lightning rechazan hosts privados y HTTP sin cifrar
-- Las bóvedas rechazan etiquetas de cifrado truncadas
-- Las páginas del monedero y de administración hacen menos consultas sucesivas a la base de datos
+- Un pago solo se vuelve a enviar cuando el monedero confirma que el primer intento no se pagó
+- Las copias de seguridad restauran todo lo que contienen, y se rechaza una restauración que perdería datos
+- El listener recupera los eventos de pago perdidos
+- Las listas de usuarios, direcciones y tarjetas de administración cargan más rápido
 
 Notas de la versión completas: ${CHANGELOG}`,
-    de_DE: `Aktualisiert LaWallet NWC von 2.11.0 auf 2.12.0.
+    de_DE: `Aktualisiert LaWallet NWC von 2.12.0 auf 2.13.0. Enthält Sicherheitskorrekturen, daher empfehlen wir, bald zu aktualisieren.
 
 Achtung:
-- Rate-Limits nutzen jetzt die Client-Adresse, die der vorgeschaltete Proxy protokolliert.
-- Die App sendet Sicherheits-Header und eine Content-Security-Policy und kann nicht mehr im Frame einer anderen Seite angezeigt werden.
+- Karten-Apps nach dem Update neu koppeln (Account → Device Tokens): Tokens früherer Versionen funktionieren nicht mehr, neue gelten höchstens 30 Tage.
+- Die Nostr-Anmeldung funktioniert im lokalen Netzwerk weiterhin. Für die Anmeldung von außerhalb oder für Anmeldelinks per E-Mail eine Domain und den öffentlichen Endpoint in den Settings speichern.
+- Wallets, die über ein Relay in einem privaten Netzwerk (localhost, LAN, Tailscale) verbunden sind, werden abgelehnt. Dieses Paket hat noch keine Einstellung, um sie zuzulassen.
 
 **Neu**
 
-- On-Chain-Bitcoin über Bull Bitcoin in Pesos auszahlen, optional mit Payjoin
-- USDT über Wapu auf Polygon, Arbitrum oder Ethereum in Pesos auszahlen, mit Live-Verfolgung der Einzahlung
-- USDT auf Polygon an einer Lightning-Adresse empfangen
-- Die eigene Adresse als Nostr-Identitätsnachweis (NIP-39) veröffentlichen, damit Relays die Mitglieder einer Community auflisten können
+- Auszahlungslinks: Sats als Link oder QR-Code senden, der einmal eingelöst werden kann
+- Neues Design für Wallet, Admin-Dashboard und öffentliche Seiten
+- Geräte-Tokens können widerrufen werden
 
 **Fehlerbehebungen**
 
-- Prüfungen von Lightning-Adressen lehnen private Hosts und unverschlüsseltes HTTP ab
-- Tresore lehnen gekürzte Verschlüsselungs-Tags ab
-- Wallet- und Admin-Seiten brauchen weniger aufeinanderfolgende Datenbankabfragen
+- Eine Zahlung wird nur erneut gesendet, wenn die Wallet bestätigt, dass der erste Versuch nicht bezahlt wurde
+- Backups stellen alles wieder her, was sie enthalten, und eine Wiederherstellung mit Datenverlust wird abgelehnt
+- Der Listener holt verpasste Zahlungsereignisse nach
+- Die Admin-Listen für Benutzer, Adressen und Karten laden schneller
 
 Vollständige Versionshinweise: ${CHANGELOG}`,
-    pl_PL: `Aktualizuje LaWallet NWC z 2.11.0 do 2.12.0.
+    pl_PL: `Aktualizuje LaWallet NWC z 2.12.0 do 2.13.0. Zawiera poprawki bezpieczeństwa, dlatego zalecamy szybką aktualizację.
 
 Uwaga:
-- Limity zapytań używają teraz adresu klienta zapisanego przez proxy przed aplikacją.
-- Aplikacja wysyła nagłówki bezpieczeństwa i Content-Security-Policy i nie może już być wyświetlana w ramce innej strony.
+- Po aktualizacji ponownie sparuj aplikacje do kart (Account → Device Tokens): tokeny z wcześniejszych wersji przestają działać, a nowe są ważne najwyżej 30 dni.
+- Logowanie przez Nostr nadal działa w sieci lokalnej. Aby logować się spoza niej lub wysyłać linki logowania e-mailem, zapisz domenę i publiczny endpoint w Settings.
+- Portfele łączące się przez relay w sieci prywatnej (localhost, LAN, Tailscale) są odrzucane. Ten pakiet nie ma jeszcze ustawienia, które na nie pozwala.
 
 **Nowości**
 
-- Wypłata bitcoina on-chain na pesos przez Bull Bitcoin, z opcjonalnym payjoin
-- Wypłata USDT na pesos przez Wapu w sieci Polygon, Arbitrum lub Ethereum, ze śledzeniem wpłaty na żywo
-- Odbieranie USDT w sieci Polygon na adres lightning
-- Publikowanie adresu jako potwierdzenia tożsamości Nostr (NIP-39), aby relaye mogły wyświetlić członków społeczności
+- Linki wypłaty: wysyłaj saty jako link lub kod QR, który można odebrać tylko raz
+- Nowy wygląd portfela, panelu administracyjnego i stron publicznych
+- Tokeny urządzeń można unieważnić
 
 **Poprawki**
 
-- Sprawdzanie adresów lightning odrzuca hosty prywatne i nieszyfrowany HTTP
-- Sejfy odrzucają skrócone znaczniki szyfrowania
-- Strony portfela i administracji wykonują mniej kolejnych zapytań do bazy danych
+- Płatność jest wysyłana ponownie tylko wtedy, gdy portfel potwierdzi, że pierwsza próba nie została opłacona
+- Kopie zapasowe przywracają wszystko, co zawierają, a przywracanie powodujące utratę danych jest odrzucane
+- Listener odzyskuje pominięte zdarzenia płatności
+- Listy użytkowników, adresów i kart w panelu administracyjnym ładują się szybciej
 
 Pełne informacje o wydaniach: ${CHANGELOG}`,
-    fr_FR: `Met à jour LaWallet NWC de 2.11.0 vers 2.12.0.
+    fr_FR: `Met à jour LaWallet NWC de 2.12.0 vers 2.13.0. Cette version contient des correctifs de sécurité ; nous recommandons de mettre à jour rapidement.
 
 Attention :
-- Les limites de débit utilisent désormais l'adresse client enregistrée par le proxy placé devant l'application.
-- L'application envoie des en-têtes de sécurité et une Content-Security-Policy, et ne peut plus être affichée dans le cadre d'un autre site.
+- Associez à nouveau vos applications de cartes après la mise à jour (Account → Device Tokens) : les jetons émis par les versions précédentes cessent de fonctionner et les nouveaux durent 30 jours au maximum.
+- La connexion Nostr continue de fonctionner sur votre réseau local. Pour vous connecter depuis un autre endroit, ou pour envoyer des liens de connexion par e-mail, enregistrez un domaine et l'endpoint public dans Settings.
+- Les portefeuilles connectés via un relay sur un réseau privé (localhost, LAN, Tailscale) sont refusés. Ce paquet n'a pas encore de réglage pour les autoriser.
 
 **Nouveautés**
 
-- Retirer du bitcoin on-chain en pesos via Bull Bitcoin, avec payjoin en option
-- Retirer de l'USDT en pesos via Wapu sur Polygon, Arbitrum ou Ethereum, avec suivi du dépôt en direct
-- Recevoir de l'USDT sur Polygon à une adresse lightning
-- Publier son adresse comme preuve d'identité Nostr (NIP-39) pour que les relays puissent lister les membres d'une communauté
+- Liens de retrait : envoyer des sats sous forme de lien ou de QR code utilisable une seule fois
+- Nouveau design du portefeuille, du tableau de bord d'administration et des pages publiques
+- Les jetons d'appareil peuvent être révoqués
 
 **Corrections**
 
-- Les vérifications d'adresses lightning refusent les hôtes privés et le HTTP non chiffré
-- Les coffres refusent les balises de chiffrement tronquées
-- Les pages du portefeuille et d'administration font moins d'allers-retours avec la base de données
+- Un paiement n'est renvoyé que si le portefeuille confirme que la première tentative n'a pas été payée
+- Les sauvegardes restaurent tout ce qu'elles contiennent, et une restauration qui perdrait des données est refusée
+- Le listener récupère les événements de paiement manqués
+- Les listes d'utilisateurs, d'adresses et de cartes de l'administration se chargent plus vite
 
 Notes de version complètes : ${CHANGELOG}`,
   },
