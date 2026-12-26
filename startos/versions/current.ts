@@ -9,8 +9,8 @@ export const current = VersionInfo.of({
 
 Heads up:
 - Pair your card apps again after updating (Account → Device Tokens): tokens issued by earlier versions stop working, and new ones last 30 days at most.
-- Nostr sign-in keeps working on your local network. To sign in from anywhere else, or to send sign-in links by email, set the public endpoint in Settings.
-- Wallets that connect through a relay on a private network (localhost, LAN, Tailscale) are refused.
+- Nostr sign-in keeps working on your local network. To sign in from anywhere else, or to send sign-in links by email, save a domain and the public endpoint in Settings.
+- Wallets that connect through a relay on a private network (localhost, LAN, Tailscale) are refused. This package has no setting to allow them yet.
 
 **New**
 
@@ -20,7 +20,7 @@ Heads up:
 
 **Fixes**
 
-- A payment is sent again only when the wallet has ruled the first attempt out
+- A payment is sent again only when the wallet confirms that the first attempt was not paid
 - Backups restore everything they carry, and a restore that would lose data is refused
 - The listener recovers missed payment events
 - The admin lists of users, addresses and cards load faster
@@ -30,8 +30,8 @@ Full release notes: ${CHANGELOG}`,
 
 Atención:
 - Vuelve a vincular tus apps de tarjetas después de actualizar (Account → Device Tokens): los tokens emitidos por versiones anteriores dejan de funcionar y los nuevos duran 30 días como máximo.
-- El inicio de sesión con Nostr sigue funcionando en tu red local. Para iniciar sesión desde otro lugar, o para enviar enlaces de acceso por correo, configura el endpoint público en Settings.
-- Se rechazan los monederos que se conectan a través de un relay en una red privada (localhost, LAN, Tailscale).
+- El inicio de sesión con Nostr sigue funcionando en tu red local. Para iniciar sesión desde otro lugar, o para enviar enlaces de acceso por correo, guarda un dominio y el endpoint público en Settings.
+- Se rechazan los monederos que se conectan a través de un relay en una red privada (localhost, LAN, Tailscale). Este paquete todavía no tiene una opción para permitirlos.
 
 **Novedades**
 
@@ -41,7 +41,7 @@ Atención:
 
 **Correcciones**
 
-- Un pago solo se vuelve a enviar cuando el monedero ha descartado el primer intento
+- Un pago solo se vuelve a enviar cuando el monedero confirma que el primer intento no se pagó
 - Las copias de seguridad restauran todo lo que contienen, y se rechaza una restauración que perdería datos
 - El listener recupera los eventos de pago perdidos
 - Las listas de usuarios, direcciones y tarjetas de administración cargan más rápido
@@ -51,8 +51,8 @@ Notas de la versión completas: ${CHANGELOG}`,
 
 Achtung:
 - Karten-Apps nach dem Update neu koppeln (Account → Device Tokens): Tokens früherer Versionen funktionieren nicht mehr, neue gelten höchstens 30 Tage.
-- Die Nostr-Anmeldung funktioniert im lokalen Netzwerk weiterhin. Für die Anmeldung von außerhalb oder für Anmeldelinks per E-Mail den öffentlichen Endpoint in den Settings festlegen.
-- Wallets, die über ein Relay in einem privaten Netzwerk (localhost, LAN, Tailscale) verbunden sind, werden abgelehnt.
+- Die Nostr-Anmeldung funktioniert im lokalen Netzwerk weiterhin. Für die Anmeldung von außerhalb oder für Anmeldelinks per E-Mail eine Domain und den öffentlichen Endpoint in den Settings speichern.
+- Wallets, die über ein Relay in einem privaten Netzwerk (localhost, LAN, Tailscale) verbunden sind, werden abgelehnt. Dieses Paket hat noch keine Einstellung, um sie zuzulassen.
 
 **Neu**
 
@@ -62,7 +62,7 @@ Achtung:
 
 **Fehlerbehebungen**
 
-- Eine Zahlung wird nur erneut gesendet, wenn die Wallet den ersten Versuch ausgeschlossen hat
+- Eine Zahlung wird nur erneut gesendet, wenn die Wallet bestätigt, dass der erste Versuch nicht bezahlt wurde
 - Backups stellen alles wieder her, was sie enthalten, und eine Wiederherstellung mit Datenverlust wird abgelehnt
 - Der Listener holt verpasste Zahlungsereignisse nach
 - Die Admin-Listen für Benutzer, Adressen und Karten laden schneller
@@ -72,8 +72,8 @@ Vollständige Versionshinweise: ${CHANGELOG}`,
 
 Uwaga:
 - Po aktualizacji ponownie sparuj aplikacje do kart (Account → Device Tokens): tokeny z wcześniejszych wersji przestają działać, a nowe są ważne najwyżej 30 dni.
-- Logowanie przez Nostr nadal działa w sieci lokalnej. Aby logować się spoza niej lub wysyłać linki logowania e-mailem, ustaw publiczny endpoint w Settings.
-- Portfele łączące się przez relay w sieci prywatnej (localhost, LAN, Tailscale) są odrzucane.
+- Logowanie przez Nostr nadal działa w sieci lokalnej. Aby logować się spoza niej lub wysyłać linki logowania e-mailem, zapisz domenę i publiczny endpoint w Settings.
+- Portfele łączące się przez relay w sieci prywatnej (localhost, LAN, Tailscale) są odrzucane. Ten pakiet nie ma jeszcze ustawienia, które na nie pozwala.
 
 **Nowości**
 
@@ -83,7 +83,7 @@ Uwaga:
 
 **Poprawki**
 
-- Płatność jest wysyłana ponownie tylko wtedy, gdy portfel wykluczył pierwszą próbę
+- Płatność jest wysyłana ponownie tylko wtedy, gdy portfel potwierdzi, że pierwsza próba nie została opłacona
 - Kopie zapasowe przywracają wszystko, co zawierają, a przywracanie powodujące utratę danych jest odrzucane
 - Listener odzyskuje pominięte zdarzenia płatności
 - Listy użytkowników, adresów i kart w panelu administracyjnym ładują się szybciej
@@ -93,8 +93,8 @@ Pełne informacje o wydaniach: ${CHANGELOG}`,
 
 Attention :
 - Associez à nouveau vos applications de cartes après la mise à jour (Account → Device Tokens) : les jetons émis par les versions précédentes cessent de fonctionner et les nouveaux durent 30 jours au maximum.
-- La connexion Nostr continue de fonctionner sur votre réseau local. Pour vous connecter depuis un autre endroit, ou pour envoyer des liens de connexion par e-mail, définissez l'endpoint public dans Settings.
-- Les portefeuilles connectés via un relay sur un réseau privé (localhost, LAN, Tailscale) sont refusés.
+- La connexion Nostr continue de fonctionner sur votre réseau local. Pour vous connecter depuis un autre endroit, ou pour envoyer des liens de connexion par e-mail, enregistrez un domaine et l'endpoint public dans Settings.
+- Les portefeuilles connectés via un relay sur un réseau privé (localhost, LAN, Tailscale) sont refusés. Ce paquet n'a pas encore de réglage pour les autoriser.
 
 **Nouveautés**
 
@@ -104,7 +104,7 @@ Attention :
 
 **Corrections**
 
-- Un paiement n'est renvoyé que si le portefeuille a écarté la première tentative
+- Un paiement n'est renvoyé que si le portefeuille confirme que la première tentative n'a pas été payée
 - Les sauvegardes restaurent tout ce qu'elles contiennent, et une restauration qui perdrait des données est refusée
 - Le listener récupère les événements de paiement manqués
 - Les listes d'utilisateurs, d'adresses et de cartes de l'administration se chargent plus vite
