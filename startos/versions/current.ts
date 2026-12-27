@@ -3,7 +3,7 @@ import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 const CHANGELOG = 'https://github.com/lawalletio/lawallet-nwc/releases'
 
 export const current = VersionInfo.of({
-  version: '2.13.0:0',
+  version: '2.13.1:0',
   releaseNotes: {
     en_US: `Fixes for LaWallet NWC 2.13.0.
 
