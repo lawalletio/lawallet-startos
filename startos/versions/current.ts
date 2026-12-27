@@ -5,109 +5,69 @@ const CHANGELOG = 'https://github.com/lawalletio/lawallet-nwc/releases'
 export const current = VersionInfo.of({
   version: '2.13.0:0',
   releaseNotes: {
-    en_US: `Updates LaWallet NWC from 2.12.0 to 2.13.0. It contains security fixes, so we recommend updating soon.
+    en_US: `Fixes for LaWallet NWC 2.13.0.
 
-Heads up:
-- Pair your card apps again after updating (Account → Device Tokens): tokens issued by earlier versions stop working, and new ones last 30 days at most.
+- New installs: the "Set up as root admin" screen no longer ignores mouse clicks
+- Deleting an account stops while one of its wallets still holds sats or does not answer, until the owner confirms it
+- Amounts under one bitcoin can be typed in BTC
+- Clearer errors from backups and the listener
+
+If you update from 2.12.0 or earlier:
+- Pair your card apps again (Account → Device Tokens): tokens issued by those versions stop working, and new ones last 30 days at most.
 - Nostr sign-in keeps working on your local network. To sign in from anywhere else, or to send sign-in links by email, save a domain and the public endpoint in Settings.
 - Wallets that connect through a relay on a private network (localhost, LAN, Tailscale) are refused. This package has no setting to allow them yet.
 
-**New**
-
-- Withdraw links: send sats as a link or QR that can be claimed once
-- New design for the wallet, the admin dashboard and the public pages
-- Device tokens can be revoked
-
-**Fixes**
-
-- A payment is sent again only when the wallet confirms that the first attempt was not paid
-- Backups restore everything they carry, and a restore that would lose data is refused
-- The listener recovers missed payment events
-- The admin lists of users, addresses and cards load faster
-
 Full release notes: ${CHANGELOG}`,
-    es_ES: `Actualiza LaWallet NWC de 2.12.0 a 2.13.0. Contiene correcciones de seguridad, por lo que recomendamos actualizar pronto.
+    es_ES: `Correcciones para LaWallet NWC 2.13.0.
 
-Atención:
-- Vuelve a vincular tus apps de tarjetas después de actualizar (Account → Device Tokens): los tokens emitidos por versiones anteriores dejan de funcionar y los nuevos duran 30 días como máximo.
+- Instalaciones nuevas: la pantalla "Set up as root admin" ya no ignora los clics del ratón
+- Eliminar una cuenta se detiene mientras uno de sus monederos tenga sats o no responda, hasta que el dueño lo confirme
+- Se pueden escribir importes menores a un bitcoin en BTC
+- Errores más claros en las copias de seguridad y el listener
+
+Si actualizas desde 2.12.0 o una versión anterior:
+- Vuelve a vincular tus apps de tarjetas (Account → Device Tokens): los tokens emitidos por esas versiones dejan de funcionar y los nuevos duran 30 días como máximo.
 - El inicio de sesión con Nostr sigue funcionando en tu red local. Para iniciar sesión desde otro lugar, o para enviar enlaces de acceso por correo, guarda un dominio y el endpoint público en Settings.
 - Se rechazan los monederos que se conectan a través de un relay en una red privada (localhost, LAN, Tailscale). Este paquete todavía no tiene una opción para permitirlos.
 
-**Novedades**
-
-- Enlaces de retiro: envía sats como un enlace o QR que se puede cobrar una sola vez
-- Nuevo diseño del monedero, el panel de administración y las páginas públicas
-- Los tokens de dispositivo se pueden revocar
-
-**Correcciones**
-
-- Un pago solo se vuelve a enviar cuando el monedero confirma que el primer intento no se pagó
-- Las copias de seguridad restauran todo lo que contienen, y se rechaza una restauración que perdería datos
-- El listener recupera los eventos de pago perdidos
-- Las listas de usuarios, direcciones y tarjetas de administración cargan más rápido
-
 Notas de la versión completas: ${CHANGELOG}`,
-    de_DE: `Aktualisiert LaWallet NWC von 2.12.0 auf 2.13.0. Enthält Sicherheitskorrekturen, daher empfehlen wir, bald zu aktualisieren.
+    de_DE: `Fehlerbehebungen für LaWallet NWC 2.13.0.
 
-Achtung:
-- Karten-Apps nach dem Update neu koppeln (Account → Device Tokens): Tokens früherer Versionen funktionieren nicht mehr, neue gelten höchstens 30 Tage.
+- Neuinstallationen: Der Bildschirm "Set up as root admin" ignoriert Mausklicks nicht mehr
+- Das Löschen eines Kontos wird angehalten, solange eine seiner Wallets noch Sats hält oder nicht antwortet, bis der Inhaber es bestätigt
+- Beträge unter einem Bitcoin können in BTC eingegeben werden
+- Klarere Fehlermeldungen bei Backups und im Listener
+
+Beim Update von 2.12.0 oder älter:
+- Karten-Apps neu koppeln (Account → Device Tokens): Tokens dieser Versionen funktionieren nicht mehr, neue gelten höchstens 30 Tage.
 - Die Nostr-Anmeldung funktioniert im lokalen Netzwerk weiterhin. Für die Anmeldung von außerhalb oder für Anmeldelinks per E-Mail eine Domain und den öffentlichen Endpoint in den Settings speichern.
 - Wallets, die über ein Relay in einem privaten Netzwerk (localhost, LAN, Tailscale) verbunden sind, werden abgelehnt. Dieses Paket hat noch keine Einstellung, um sie zuzulassen.
 
-**Neu**
-
-- Auszahlungslinks: Sats als Link oder QR-Code senden, der einmal eingelöst werden kann
-- Neues Design für Wallet, Admin-Dashboard und öffentliche Seiten
-- Geräte-Tokens können widerrufen werden
-
-**Fehlerbehebungen**
-
-- Eine Zahlung wird nur erneut gesendet, wenn die Wallet bestätigt, dass der erste Versuch nicht bezahlt wurde
-- Backups stellen alles wieder her, was sie enthalten, und eine Wiederherstellung mit Datenverlust wird abgelehnt
-- Der Listener holt verpasste Zahlungsereignisse nach
-- Die Admin-Listen für Benutzer, Adressen und Karten laden schneller
-
 Vollständige Versionshinweise: ${CHANGELOG}`,
-    pl_PL: `Aktualizuje LaWallet NWC z 2.12.0 do 2.13.0. Zawiera poprawki bezpieczeństwa, dlatego zalecamy szybką aktualizację.
+    pl_PL: `Poprawki do LaWallet NWC 2.13.0.
 
-Uwaga:
-- Po aktualizacji ponownie sparuj aplikacje do kart (Account → Device Tokens): tokeny z wcześniejszych wersji przestają działać, a nowe są ważne najwyżej 30 dni.
+- Nowe instalacje: ekran "Set up as root admin" nie ignoruje już kliknięć myszy
+- Usuwanie konta zatrzymuje się, gdy któryś z jego portfeli nadal zawiera saty lub nie odpowiada, dopóki właściciel tego nie potwierdzi
+- Kwoty poniżej jednego bitcoina można wpisywać w BTC
+- Czytelniejsze błędy kopii zapasowych i listenera
+
+Przy aktualizacji z 2.12.0 lub starszej wersji:
+- Ponownie sparuj aplikacje do kart (Account → Device Tokens): tokeny z tych wersji przestają działać, a nowe są ważne najwyżej 30 dni.
 - Logowanie przez Nostr nadal działa w sieci lokalnej. Aby logować się spoza niej lub wysyłać linki logowania e-mailem, zapisz domenę i publiczny endpoint w Settings.
 - Portfele łączące się przez relay w sieci prywatnej (localhost, LAN, Tailscale) są odrzucane. Ten pakiet nie ma jeszcze ustawienia, które na nie pozwala.
 
-**Nowości**
-
-- Linki wypłaty: wysyłaj saty jako link lub kod QR, który można odebrać tylko raz
-- Nowy wygląd portfela, panelu administracyjnego i stron publicznych
-- Tokeny urządzeń można unieważnić
-
-**Poprawki**
-
-- Płatność jest wysyłana ponownie tylko wtedy, gdy portfel potwierdzi, że pierwsza próba nie została opłacona
-- Kopie zapasowe przywracają wszystko, co zawierają, a przywracanie powodujące utratę danych jest odrzucane
-- Listener odzyskuje pominięte zdarzenia płatności
-- Listy użytkowników, adresów i kart w panelu administracyjnym ładują się szybciej
-
 Pełne informacje o wydaniach: ${CHANGELOG}`,
-    fr_FR: `Met à jour LaWallet NWC de 2.12.0 vers 2.13.0. Cette version contient des correctifs de sécurité ; nous recommandons de mettre à jour rapidement.
+    fr_FR: `Corrections pour LaWallet NWC 2.13.0.
 
-Attention :
-- Associez à nouveau vos applications de cartes après la mise à jour (Account → Device Tokens) : les jetons émis par les versions précédentes cessent de fonctionner et les nouveaux durent 30 jours au maximum.
+- Nouvelles installations : l'écran « Set up as root admin » n'ignore plus les clics de souris
+- La suppression d'un compte s'arrête tant qu'un de ses portefeuilles contient des sats ou ne répond pas, jusqu'à ce que le propriétaire confirme
+- Les montants inférieurs à un bitcoin peuvent être saisis en BTC
+- Des erreurs plus claires pour les sauvegardes et le listener
+
+Si vous mettez à jour depuis la version 2.12.0 ou une version antérieure :
+- Associez à nouveau vos applications de cartes (Account → Device Tokens) : les jetons émis par ces versions cessent de fonctionner et les nouveaux durent 30 jours au maximum.
 - La connexion Nostr continue de fonctionner sur votre réseau local. Pour vous connecter depuis un autre endroit, ou pour envoyer des liens de connexion par e-mail, enregistrez un domaine et l'endpoint public dans Settings.
 - Les portefeuilles connectés via un relay sur un réseau privé (localhost, LAN, Tailscale) sont refusés. Ce paquet n'a pas encore de réglage pour les autoriser.
-
-**Nouveautés**
-
-- Liens de retrait : envoyer des sats sous forme de lien ou de QR code utilisable une seule fois
-- Nouveau design du portefeuille, du tableau de bord d'administration et des pages publiques
-- Les jetons d'appareil peuvent être révoqués
-
-**Corrections**
-
-- Un paiement n'est renvoyé que si le portefeuille confirme que la première tentative n'a pas été payée
-- Les sauvegardes restaurent tout ce qu'elles contiennent, et une restauration qui perdrait des données est refusée
-- Le listener récupère les événements de paiement manqués
-- Les listes d'utilisateurs, d'adresses et de cartes de l'administration se chargent plus vite
 
 Notes de version complètes : ${CHANGELOG}`,
   },
